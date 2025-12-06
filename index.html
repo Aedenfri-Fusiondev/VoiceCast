@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta-name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>VoiceCast – Text to Speech</title>
+
+</head>
+<body>
+
+  <div class="box">
+    <h1>VoiceCast</h1>
+    <p>Enter text and let your browser read it aloud.</p>
+
+    <textarea id="textto" placeholder="Type your message here..."></textarea>
+
+    <button onclick="txtsph()">🔊 Speak</button>
+  </div>
+
+  <script>
+    let speech = new SpeechSynthesisUtterance();
+
+    function txtsph(){
+      let textfetch = document.getElementById("textto").value;
+
+      if(textfetch.trim() !== ""){
+        speech.text = textfetch;
+        speech.rate = 1;
+        speech.volume = 1;
+        speech.pitch = 1;
+        window.speechSynthesis.speak(speech);
+      } 
+      else {
+        alert("Please type something!");
+      }
+    }
+  </script>
+
+</body>
+</html>
